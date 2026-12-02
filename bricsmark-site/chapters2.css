@@ -1,0 +1,119 @@
+/* ---- C: work strip ---- */
+.ws{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:10px}
+.ws__pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.ws__track{display:flex;gap:clamp(18px,2.4vw,34px);width:max-content;padding:0 max(24px,6vw);will-change:transform;align-items:flex-end}
+.ws__c{position:relative;flex:none;width:clamp(240px,24vw,340px);display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#101012;text-align:left;opacity:.55;transform:scale(.92);transform-origin:50% 100%;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.ws__c.on{opacity:1;transform:scale(1)}
+.ws__n{font:800 13px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.14em;color:rgb(16 16 18/.5)}
+.ws__v{display:grid;place-items:center;aspect-ratio:4/5;border-radius:22px;border:1px solid rgb(16 16 18/.1);overflow:hidden;box-shadow:0 26px 44px -28px rgb(16 16 18/.5)}
+.ws__v img{max-width:66%;max-height:44%;object-fit:contain;pointer-events:none}
+.ws__t{margin-top:6px;font:800 clamp(18px,1.8vw,24px)/1.1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.ws__s{font-size:13px;color:rgb(16 16 18/.6)}
+.ws__bar{position:absolute;left:max(24px,6vw);right:max(24px,6vw);bottom:clamp(40px,8vh,80px);height:3px;background:rgb(16 16 18/.12);border-radius:2px;overflow:hidden}
+.ws__bar i{display:block;height:100%;background:#101012;transform-origin:0 50%;transform:scaleX(0)}
+.ws__cnt{position:absolute;right:max(24px,6vw);bottom:clamp(56px,11vh,100px);margin:0;font:600 14px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.1em;color:rgb(16 16 18/.55)}
+.ws__cnt b{font-size:28px;color:#101012;letter-spacing:-.02em}
+/* ---- D: countries ---- */
+.cs{position:relative;width:100%;text-align:left}
+.cs__pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.cs__grid{width:100%;display:grid;grid-template-columns:1.4fr .8fr;gap:clamp(24px,5vw,80px);align-items:center;padding-top:60px}
+.cs__left{position:relative;min-height:340px}
+.cs__a{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateX(-50px);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.cs__a.on{opacity:1;transform:none;pointer-events:auto}
+.cs__a.past{transform:translateX(50px)}
+.cs__f{width:64px;height:48px;border-radius:8px;object-fit:cover;box-shadow:0 10px 24px -10px rgb(0 0 0/.7);margin-bottom:18px}
+.cs__a h3{margin:0 0 14px;font:800 clamp(44px,9vw,130px)/.95 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:#fff}
+.cs__a p{margin:0 0 20px;max-width:480px;font-size:clamp(15px,1.4vw,18px);line-height:1.55;color:rgb(255 255 255/.72)}
+.cs__a a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#96ff3c;color:#101012;font-weight:800;font-size:14px;text-decoration:none}
+.cs__list{list-style:none;margin:0;padding:0;border-top:1px solid rgb(255 255 255/.18)}
+.cs__list li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgb(255 255 255/.18);font:700 clamp(18px,2vw,28px)/1 "Plus Jakarta Sans",Inter,sans-serif;color:rgb(255 255 255/.35);transition:color .4s,padding-left .5s cubic-bezier(.2,.8,.2,1)}
+.cs__list li span{font-size:12px;letter-spacing:.14em;color:inherit}
+.cs__list li.done{color:rgb(255 255 255/.6)}
+.cs__list li.on{color:#96ff3c;padding-left:18px}
+/* ---- E: usual vs Bricsmark ---- */
+.vsx-spacer{width:100%;flex:none}
+.vsx{position:sticky!important;top:clamp(90px,14vh,140px)}
+.vsx .vs__c{will-change:transform,filter;transition:filter .3s}
+.vsx li{will-change:transform,opacity}
+@media (max-width:899px){
+  .vsx{position:relative!important;top:auto!important}
+  .ws__bar{bottom:150px}
+  .ws__cnt{right:max(24px,6vw);left:auto;top:92px;bottom:auto}
+  .ws__c{width:68vw}
+  .cs__grid{grid-template-columns:1fr;gap:20px;align-content:center}
+  .cs__list{display:flex;flex-wrap:wrap;gap:6px 14px;border:0}
+  .cs__list li{padding:6px 0;border:0;font-size:15px}
+  .cs__left{min-height:300px}
+  .cs__a h3{font-size:clamp(40px,14vw,80px)}
+}
+@media (prefers-reduced-motion:reduce){.ws__c,.cs__a{transition:none}}
+
+/* country photos */
+.cs__pin{position:sticky}
+.cs__photos{position:absolute;left:0;right:0;top:78px;bottom:28px;border-radius:28px;overflow:hidden;background:#16161a}
+.cs__p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.cs__p.on{opacity:1;transform:scale(1)}
+.cs__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(11 11 13/.85),rgb(11 11 13/.5) 50%,rgb(11 11 13/.82))}
+.cs__grid{position:relative;z-index:2;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+@media (max-width:899px){.cs__photos{top:70px;bottom:20px;border-radius:20px}.cs__shade{background:linear-gradient(180deg,rgb(11 11 13/.6),rgb(11 11 13/.8))}}
+
+/* globe replaces the photos and the list */
+.cs__photos{display:none!important}
+.cs__grid{grid-template-columns:1fr 1fr!important}
+.cs__globe{position:relative;display:grid;place-items:center}
+.cs__a h3{font-size:clamp(40px,7vw,104px)!important}
+@media (max-width:899px){
+  .cs__grid{grid-template-columns:1fr!important;gap:6px!important;align-content:start!important;padding-top:84px!important}
+  .cs__globe{order:-1}
+  .cs__globe .bmglobe{max-width:min(74vw,330px);margin:0 auto}
+  .cs__left{min-height:270px!important}
+  .cs__a h3{font-size:clamp(34px,11vw,64px)!important}
+  .cs__a p{font-size:14px!important;margin-bottom:12px!important}
+}
+
+/* ---- centred space globe ---- */
+.cs__pin{background:radial-gradient(55% 45% at 50% 38%,rgb(30 70 160/.35),transparent 70%),radial-gradient(40% 40% at 85% 85%,rgb(150 255 60/.10),transparent 70%),#04060f;border-radius:0;overflow:hidden}
+.cs__globe{position:absolute!important;inset:0;display:block!important;z-index:1}
+.cs__globe .bmglobe{max-width:none!important;width:100%!important;height:100%;aspect-ratio:auto!important;margin:0!important}
+.cs__grid{position:absolute!important;left:0;right:0;bottom:4vh;top:auto;display:block!important;padding:0 24px!important;z-index:3;text-align:center;pointer-events:none}
+.cs__left{min-height:0!important;height:clamp(190px,27vh,250px)}
+.cs__a{inset:0 0 auto 0!important;display:flex;flex-direction:column;align-items:center}
+.cs__a h3{font-size:clamp(34px,6vw,84px)!important;margin-bottom:8px!important}
+.cs__a p{margin:0 auto 14px!important;max-width:520px}
+.cs__a a,.cs__a.on{pointer-events:auto}
+.cs__f{margin-bottom:10px;width:48px;height:36px}
+@media (max-width:767px){
+  .cs__grid{grid-template-columns:none!important;bottom:3vh}
+  .cs__left{height:230px}
+  .cs__a h3{font-size:clamp(30px,10vw,52px)!important}
+  .cs__a p{font-size:13px!important}
+}
+@media (max-width:767px){.cs__grid{bottom:11vh!important}.cs__left{height:210px!important}}
+
+/* sky blends into the section card: same colour, no edge */
+.cs__pin{background:radial-gradient(48% 42% at 50% 40%,rgb(30 70 160/.30),transparent 72%)!important}
+.cs{background:transparent}
+@media (min-width:768px){
+  .cs__grid{bottom:3vh!important}
+  .cs__left{height:clamp(170px,24vh,220px)!important}
+  .cs__a h3{font-size:clamp(34px,5.2vw,76px)!important}
+  .cs__a p{max-width:760px!important;margin-bottom:10px!important}
+  .cs__f{width:40px;height:30px;margin-bottom:6px}
+}
+
+/* keep the whole text block and the button on screen at any height */
+@media (min-width:768px){
+  .cs__grid{bottom:max(20px,3.5vh)!important}
+  .cs__a{inset:auto 0 0 0!important}
+  .cs__left{position:relative}
+}
+@media (max-height:760px){
+  .cs__f{display:none!important}
+  .cs__a h3{font-size:clamp(30px,4.6vw,56px)!important;margin-bottom:6px!important}
+  .cs__a p{margin-bottom:10px!important;font-size:14px!important}
+  .cs__left{height:150px!important}
+}
+
+/* small flag beside the country name */
+.cs__a h3{display:flex!important;align-items:center;justify-content:center;gap:.22em}
+.cs__a h3 .cs__f{display:inline-block!important;width:.5em!important;height:.37em!important;margin:0!important;border-radius:.06em;box-shadow:0 4px 12px -4px rgb(0 0 0/.7);flex:none}

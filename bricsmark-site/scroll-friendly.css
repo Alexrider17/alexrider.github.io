@@ -1,0 +1,13 @@
+/* Friendly scrolling */
+html{scroll-behavior:smooth;scroll-padding-top:96px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#96ff3c #101012}
+[id]{scroll-margin-top:96px}
+html::-webkit-scrollbar{width:10px}
+html::-webkit-scrollbar-track{background:#101012}
+html::-webkit-scrollbar-thumb{background:#96ff3c;border-radius:10px;border:2px solid #101012}
+body{overscroll-behavior-y:none}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid rgb(255 255 255/.18);background:#101012;color:#96ff3c;font:700 20px/1 sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px #000;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.to-top.on{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#96ff3c;color:#101012}
+.to-top:focus-visible{outline:2px solid #96ff3c;outline-offset:3px}
+@media (max-width:899px){.to-top{bottom:84px;right:14px;width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.to-top{transition:none}}

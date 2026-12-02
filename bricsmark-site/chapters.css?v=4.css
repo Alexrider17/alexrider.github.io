@@ -1,0 +1,65 @@
+/* ---- Scene A: frame that opens ---- */
+.fs{position:relative;background:#0b0b0d;color:#fff}
+.fs__pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.fs__k{position:absolute;top:clamp(88px,12vh,130px);left:0;right:0;margin:0;text-align:center;font:700 12px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(255 255 255/.6);z-index:2}
+.fs__frame{position:absolute;inset:0;overflow:hidden;background:#16161a;will-change:clip-path}
+.fs__frame .fs__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.fs__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 11 13/.35),rgb(11 11 13/.55) 60%,rgb(11 11 13/.75))}
+.fs__lines{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}
+.fs__lines p{grid-area:1/1;margin:0;max-width:900px;text-align:center;font:800 clamp(34px,7vw,104px)/1.02 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase;opacity:0;will-change:transform,opacity;text-shadow:0 8px 40px rgb(0 0 0/.5)}
+.fs__lines p:last-child{color:#96ff3c}
+/* ---- Scene B: service chapters ---- */
+.ch{position:relative;width:100%;margin-top:6px;text-align:left}
+.ch__pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.ch__grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;padding-top:70px}
+.ch__left{position:relative;min-height:340px}
+.ch__n{margin:0 0 18px;font:600 15px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.12em;color:rgb(16 16 18/.55)}
+.ch__n b{font-size:clamp(46px,6vw,84px);letter-spacing:-.04em;color:#101012;font-weight:800;margin-right:6px}
+.ch__texts{position:relative;min-height:230px}
+.ch__t{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(34px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ch__t.on{opacity:1;transform:none;pointer-events:auto}
+.ch__t.past{transform:translateY(-34px)}
+.ch__t h3{margin:0 0 12px;font:800 clamp(30px,4.4vw,60px)/1.02 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.ch__t p{margin:0 0 18px;max-width:460px;font-size:clamp(15px,1.4vw,18px);line-height:1.55;color:rgb(16 16 18/.7)}
+.ch__a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#101012;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.ch__a:hover{background:#96ff3c;color:#101012}
+.ch__dots{display:flex;gap:8px;margin-top:20px}
+.ch__dots i{width:34px;height:4px;border-radius:2px;background:rgb(16 16 18/.15);transition:background .4s}
+.ch__dots i.on{background:#101012}
+.ch__right{position:relative;height:min(62vh,520px);border-radius:26px;overflow:hidden;background:#16161a;box-shadow:0 30px 60px -30px rgb(16 16 18/.55)}
+.ch__i{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.ch__i.on{clip-path:inset(0 0 0 0);z-index:2}
+.ch__i.past{clip-path:inset(0 0 0 0);z-index:1}
+.ch__i img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+@media (max-width:899px){
+  .ch__grid{grid-template-columns:1fr;gap:18px;align-content:center;padding-top:78px}
+  .ch__right{order:-1;height:36vh;border-radius:20px}
+  .ch__left{min-height:0}
+  .ch__n{margin-bottom:8px}
+  .ch__n b{font-size:40px}
+  .ch__texts{min-height:210px}
+  .ch__t h3{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){.ch__t,.ch__i{transition:none}}
+
+/* Larger service media */
+@media (min-width:900px){
+  .ch__grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,3.5vw,56px);max-width:none!important;box-sizing:border-box;padding-right:clamp(16px,2vw,32px)}
+  .ch__right{height:min(80vh,820px)}
+}
+@media (max-width:899px){
+  .ch__right{height:46vh}
+}
+@media (min-width:900px){
+  #chapters.ch{width:min(1360px,94vw)!important;max-width:none!important;margin-left:calc(50% - min(680px,47vw))!important;margin-right:0!important;align-self:flex-start}
+  #chapters .ch__grid{padding-right:0}
+}
+/* Ad creative photo: keep the crew and camera in frame */
+#chapters .ch__i[data-i="0"] img{object-position:34% 50%}
+
+/* Close the gap after the last service slide, and keep the dots below two-line titles */
+#services.sec{padding-bottom:28px!important}
+#services.sec + #work{padding-top:56px!important}
+@media (min-width:900px){
+  #chapters .ch__texts{min-height:290px}
+}

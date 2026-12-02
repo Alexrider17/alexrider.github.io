@@ -1,0 +1,31 @@
+/* Tilt carousel (Services) */
+#services .bento{display:none!important}
+.tcar{width:100%;margin-top:8px}
+.tcar__view{position:relative;width:100%;perspective:1100px;overflow:hidden;touch-action:pan-y;cursor:grab;outline:none}
+.tcar__track{position:relative;height:100%}
+.tcar__card{position:absolute;left:0;top:20px;display:block;text-decoration:none;color:#fff;transition:transform .6s cubic-bezier(.22,.8,.2,1),opacity .4s;transform-style:preserve-3d;will-change:transform;-webkit-user-drag:none}
+.tcar__frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;border-radius:24px;background:#101012;border:1px solid rgb(255 255 255/.14);box-shadow:0 0 0 6px rgb(16 16 18/.06),0 30px 50px -24px rgb(16 16 18/.6)}
+.tcar__card.is-on .tcar__frame{box-shadow:0 0 0 6px rgb(150 255 60/.18),0 36px 60px -24px rgb(60 160 0/.55)}
+.tcar__top{display:flex;align-items:flex-start;justify-content:space-between}
+.tcar__ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgb(255 255 255/.08);color:#96ff3c}
+.tcar__ic svg{width:22px;height:22px}
+.tcar__n{font:800 40px/1 "Plus Jakarta Sans",Inter,sans-serif;color:rgb(255 255 255/.12)}
+.tcar__body h3{margin:0 0 8px;font:800 22px/1.15 "Plus Jakarta Sans",Inter,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.tcar__body p{margin:0 0 14px;font-size:14px;line-height:1.5;color:rgb(255 255 255/.7)}
+.tcar__more{font-weight:700;font-size:13px;color:#96ff3c}
+.tcar__dots{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.tcar__dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgb(16 16 18/.2);cursor:pointer;transition:background .25s,transform .25s;position:relative}
+.tcar__dots button::after{content:"";position:absolute;inset:-17px -7px}
+.tcar__dots button.on{background:#101012;transform:scale(1.3)}
+@media (prefers-reduced-motion:reduce){.tcar__card{transition:none}}
+.tcar__card{text-align:left}
+.tcar__ic svg,.tcar__ic svg *{fill:none!important;stroke:#96ff3c!important}
+.tcar__frame{padding:0!important;overflow:hidden;justify-content:flex-start!important}
+.tcar__art{display:block;width:100%;aspect-ratio:300/170;background:#16161a;border-bottom:1px solid rgb(255 255 255/.1)}
+.tcar__art img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tcar__n{position:absolute;right:14px;top:10px;font-size:26px!important;color:rgb(255 255 255/.55)!important}
+.tcar__body{display:block;padding:16px 20px 18px}
+.tcar__body h3{font-size:19px!important;margin-bottom:6px!important}
+.tcar__body p{font-size:13px!important;margin-bottom:10px!important}
+.tcar__art{position:relative}
+.tcar__art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgb(16 16 18/.55))}
