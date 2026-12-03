@@ -1,0 +1,82 @@
+/* Inner pages: homepage header look */
+.nav{background:#101012!important}
+.nav .brand{display:inline-flex;align-items:center;gap:0}
+.nav .nav__logo{display:block;height:32px;width:auto}
+@media (max-width:899px){
+  .nav__cta,.nav__mcta-top{display:none!important}
+  .nav__burger{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;white-space:nowrap;justify-content:center;position:static!important;align-items:center;gap:8px;width:auto!important;height:auto!important;min-height:48px;padding:0 4px!important;margin-left:auto;border:0!important;background:transparent!important;color:#fff!important;font:600 16px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.01em;cursor:pointer}
+  .nav__burger>span:not(.mt){display:none!important}
+  .nav__burger .mt{display:inline!important}
+  .nav__burger svg{display:block}
+}
+.bar{justify-content:center;text-align:center}
+.nav__burger svg{flex:none;margin:0!important;position:static!important}.nav__burger .mt{position:static!important;transform:none!important}
+/* ---- Cards: homepage look ---- */
+.card,.tier,.path,.faq__item,.q{border-radius:22px!important;border:1px solid rgb(16 16 18/.08)!important;background:#fff;box-shadow:0 18px 40px -26px rgb(60 160 0/.4);transition:transform .35s cubic-bezier(.22,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover,.tier:hover,.path:hover{transform:translateY(-4px);border-color:rgb(150 255 60/.7)!important;box-shadow:0 0 0 1px rgb(150 255 60/.55),0 0 30px rgb(120 255 0/.22),0 24px 44px -24px rgb(60 160 0/.45)}
+.tier--lead{background:#101012!important;color:#fff!important;border:1px solid rgb(255 255 255/.14)!important;box-shadow:0 30px 50px -24px rgb(16 16 18/.6),0 0 0 4px rgb(150 255 60/.16)}
+.tier--lead *{border-color:rgb(255 255 255/.14)}
+.tier--lead :is(h2,h3,h4,p,li,span,small,strong){color:inherit}
+.dark .card,.sec--night .card,.dark .path,.sec--night .path{background:#101012!important;color:#fff;border:1px solid rgb(255 255 255/.14)!important;box-shadow:0 26px 44px -24px rgb(0 0 0/.7)}
+.dark .card :is(h2,h3,h4,p,li,span,small),.sec--night .card :is(h2,h3,h4,p,li,span,small){color:inherit}
+/* ---- Buttons: homepage pills ---- */
+.btn{border-radius:999px!important;min-height:48px;font-weight:700;letter-spacing:.01em;font-family:"Plus Jakarta Sans",Inter,sans-serif;transition:transform .25s,box-shadow .3s,background .25s,color .25s}
+.btn:not(.btn--ghost-d):not(.nav__cta){background:#101012;color:#fff;box-shadow:0 0 0 1px rgb(16 16 18/.9),0 14px 28px -14px rgb(16 16 18/.7)}
+.btn:not(.btn--ghost-d):not(.nav__cta):hover{box-shadow:0 0 0 1px rgb(150 255 60/.8),0 0 30px rgb(120 255 0/.4),0 14px 28px -14px rgb(16 16 18/.7);transform:translateY(-2px)}
+.btn--ghost-d{background:transparent!important;color:#101012!important;border:1.5px solid #101012!important;border-radius:999px!important}
+.btn--ghost-d:hover{background:#101012!important;color:#96ff3c!important}
+.nav__cta,.phero .btn,.dark .btn,.sec--night .btn,.ctaband .btn,footer .btn{background:#fff!important;color:#101012!important;box-shadow:0 0 0 1px rgb(150 255 60/.7),0 0 28px rgb(120 255 0/.35)!important}
+.nav__cta:hover,.phero .btn:hover,.dark .btn:hover,.sec--night .btn:hover,.ctaband .btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgb(150 255 60),0 0 38px rgb(120 255 0/.55)!important}
+.phero .btn--ghost-d,.dark .btn--ghost-d,.sec--night .btn--ghost-d,.ctaband .btn--ghost-d{background:transparent!important;color:#fff!important;border:1.5px solid rgb(255 255 255/.5)!important;box-shadow:none!important}
+/* extra card classes used on pricing, work, services, about */
+.pkg,.case,.step,.qualbox{border-radius:22px!important;border:1px solid rgb(16 16 18/.08)!important;box-shadow:0 18px 40px -26px rgb(60 160 0/.4);transition:transform .35s cubic-bezier(.22,.8,.2,1),box-shadow .35s,border-color .35s}
+.pkg:hover,.case:hover,.step:hover{transform:translateY(-4px);border-color:rgb(150 255 60/.7)!important;box-shadow:0 0 0 1px rgb(150 255 60/.55),0 0 30px rgb(120 255 0/.22),0 24px 44px -24px rgb(60 160 0/.45)}
+.pkg--lead{background:#101012!important;color:#fff!important;border:1px solid rgb(255 255 255/.14)!important;box-shadow:0 30px 50px -24px rgb(16 16 18/.6),0 0 0 4px rgb(150 255 60/.16)}
+.pkg--lead :is(h2,h3,h4,p,li,span,b,small,strong,div){color:inherit}
+.pkg--lead .btn{background:#fff!important;color:#101012!important;border:0!important;box-shadow:0 0 0 1px rgb(150 255 60/.7),0 0 28px rgb(120 255 0/.35)!important}
+.tier__flag{background:#96ff3c!important;color:#101012!important;border-radius:999px!important;font-weight:800}
+.case{overflow:hidden}
+/* Buttons: same size, case and arrow as the homepage */
+.btn{padding:0 26px!important;font-size:14px!important;text-transform:uppercase;gap:10px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;line-height:1}
+.btn--wide{width:auto!important;min-width:min(260px,100%)!important;align-self:center}
+a.btn--wide,button.btn--wide{display:flex;margin-left:auto;margin-right:auto}
+.btn__arr{background:transparent!important;box-shadow:none!important;border:0!important;width:auto!important;height:auto!important;padding:0!important;display:inline-grid;place-items:center;color:inherit}
+.btn__arr svg{width:16px;height:16px}
+.btn__arr svg *{stroke:currentColor}
+.btn:hover .btn__arr{transform:translateX(4px)}
+.nav__burger .mt{width:auto!important;height:auto!important;background:none!important;border-radius:0!important;opacity:1!important;transform:none!important;position:static!important;display:inline!important;font:600 16px/1 "Plus Jakarta Sans",Inter,sans-serif;color:#fff}
+.nav__burger[aria-expanded="true"] .mt{transform:none!important;opacity:1!important}
+/* ---- Desktop: same header grid as the homepage ---- */
+@media (min-width:900px){
+  .nav__cta{min-height:42px!important;padding:0 22px!important;font-size:13px!important}
+  .nav .nav__logo{height:32px}
+  .nav__links a{font-weight:600;font-size:15px}
+}
+.phero h1 .hl{display:table;margin:8px auto 0!important}
+.phero h1{display:block!important;text-align:center}
+.phero h1>span:has(.hl),.phero h1>.hl{display:block!important;width:max-content;max-width:100%;margin:8px auto 0!important}
+/* Services: stock photos instead of abstract placeholders */
+.svc__vis{position:relative;overflow:hidden;border-radius:22px;min-height:240px;background:#16161a}
+.svc__vis .svc__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.svc__vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgb(16 16 18/.55));pointer-events:none}
+.svc__vis .svc__tag{position:absolute;left:14px;bottom:14px;z-index:2}
+/* Ad creative reels: full 9:16 photo cards */
+.reel{background-size:cover!important;background-position:center!important;padding:0!important;display:block!important;aspect-ratio:9/16;border-radius:22px;border:1px solid rgb(255 255 255/.14)}
+.reel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(16 16 18/.12) 40%,rgb(16 16 18/.78));z-index:1}
+.reel__ph{position:absolute!important;inset:0;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:20px;text-align:left;background:none!important;z-index:2}
+.reel__ph::before{display:none}
+.reel__play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0!important;backdrop-filter:blur(6px)}
+.reel__t{margin-top:0!important;font-size:18px!important}
+.reel__s{margin-top:6px!important}
+.vmar__g .reel:nth-child(6n+1){background-image:url(img/st-1.jpg)}
+.vmar__g .reel:nth-child(6n+2){background-image:url(img/st-2.jpg)}
+.vmar__g .reel:nth-child(6n+3){background-image:url(img/st-3.jpg)}
+.vmar__g .reel:nth-child(6n+4){background-image:url(img/st-4.jpg)}
+.vmar__g .reel:nth-child(6n+5){background-image:url(img/st-5.jpg)}
+.vmar__g .reel:nth-child(6n+6){background-image:url(img/st-6.jpg)}
+.sec--night .vmar{margin-top:30px!important}
+/* Reels strip: always moving */
+.vmar__t--l{animation:vmarL 46s linear infinite!important}
+.vmar__t--r{animation:vmarR 46s linear infinite!important}
+.vmar:hover .vmar__t,.vmar:active .vmar__t,.vmar__t{animation-play-state:running!important}
+@media (prefers-reduced-motion:reduce){.vmar__t{animation:none!important}}
